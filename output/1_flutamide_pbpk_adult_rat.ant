@@ -1,0 +1,106 @@
+// Antimony Model Generated via AST Parser
+
+// --- State Variables ---
+Agut = 0;
+Aliver = 0;
+Aliver_met = 0;
+Alung = 0;
+Akidney = 0;
+Afat = 0;
+Agonad = 0;
+Amam = 0;
+Askin = 0;
+Arestbody = 0;
+Aplasma = 0;
+Aurine = 0;
+
+// --- Parameters ---
+BW = 0.150;
+QCC = 18.7;
+HCT = 0.46;
+FQliver = 0.174;
+FQlung = 0.021;
+FQkidney = 0.141;
+FQfat = 0.07;
+FQgonad = 0.0005;
+FQmam = 0.01;
+FQskin = 0.1357;
+Fliver = 0.026;
+Flung = 0.0104;
+Fkidney = 0.0073;
+Ffat = 0.187;
+Fgonad = 0.0027;
+Fmam = 0.002;
+Fskin = 0.16;
+Fplasma = 0.074;
+k_liver_plasma = 3.27;
+k_lung_plasma = 1.65;
+k_kidney_plasma = 15.63;
+k_fat_plasma = 34.78;
+k_gonad_plasma = 23.7;
+k_mam_plasma = 1;
+k_skin_plasma = 0.1;
+k_restbody_plasma = 0.07;
+kgutC = 0.64;
+kurineC = 0.0715;
+frac = 0.59;
+fu = 0.15;
+Cl_hep = 0.38;
+QCblood = QCC*BW;
+QCplasma = QCblood *(1-HCT);
+Qliver = FQliver* QCplasma;
+Qlung = FQlung*QCplasma;
+Qkidney = FQkidney*QCplasma;
+Qfat = FQfat*QCplasma;
+Qgonad = FQgonad*QCplasma;
+Qmam = FQmam*QCplasma;
+Qskin = FQskin*QCplasma;
+Qrestbody = QCplasma -(Qliver + Qlung + Qkidney + Qfat + Qgonad + Qmam +Qskin);
+vliver = Fliver * BW;
+vlung = Flung*BW;
+vkidney = Fkidney*BW;
+vfat = Ffat*BW;
+vgonad = Fgonad * BW;
+vmam = Fmam*BW;
+vskin = Fskin*BW;
+vplasma = Fplasma*BW;
+vrestbody = 0.84*BW - (vliver +vlung+ vkidney+ vfat+ vgonad+ vmam+vskin + vplasma);
+D_o = 1;
+dose_O = D_o;
+EoA_O = 1;
+n_O = 1;
+uptake_O = EoA_O*dose_O/n_O;
+period_O = 3/60;
+koa = uptake_O/period_O;
+t0 = 0;
+t1 = t0 + period_O;
+
+// --- Intermediate Assignments ---
+cliver = Aliver/vliver;
+clung = Alung/vlung;
+ckidney = Akidney/vkidney;
+cfat = Afat/vfat;
+cgonad = Agonad/vgonad;
+cmam = Amam/vmam;
+cskin = Askin/vskin;
+crestbody = Arestbody/vrestbody;
+cplasma = Aplasma/vplasma;
+kgut = kgutC*(BW^0.25);
+kurine = kurineC*(BW^0.25);
+Cl = Cl_hep*(BW^0.25);
+ANAUS_O = piecewise(1, time >= t0 && time <= t1, 0);
+Input = koa*ANAUS_O;
+
+// --- ODEs ---
+Agut' = -kgut*Agut + Input *frac *BW;
+Aliver' = kgut*Agut + Qliver*(cplasma - cliver/k_liver_plasma) - Cl*cliver*fu;
+Aliver_met' = Cl*cliver*fu;
+Alung' = Qlung*(cplasma - (clung/k_lung_plasma));
+Akidney' = Qkidney *(cplasma - (ckidney/k_kidney_plasma));
+Afat' = Qfat *(cplasma - (cfat/k_fat_plasma));
+Agonad' = Qgonad *(cplasma - (cgonad/k_gonad_plasma));
+Amam' = Qmam*(cplasma - (cmam/k_mam_plasma));
+Askin' = Qskin*(cplasma - (cskin/k_skin_plasma));
+Arestbody' = Qrestbody *(cplasma - (crestbody/k_restbody_plasma));
+Aplasma' = (Qliver*(cliver/ k_liver_plasma)) + (Qlung*(clung/k_lung_plasma)) + (Qkidney*(ckidney/k_kidney_plasma))+ (Qfat * (cfat/k_fat_plasma))+ (Qgonad *(cgonad/k_gonad_plasma))+ (Qmam *(cmam/k_mam_plasma)) + (Qskin *(cskin/k_skin_plasma)) + (Qrestbody *(crestbody/k_restbody_plasma)) - (QCplasma* cplasma) - kurine*Aplasma*fu;
+Aurine' = kurine*Aplasma*fu;

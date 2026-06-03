@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="__main" id="__main">
+    <listOfParameters>
+      <parameter id="Agut" value="0" constant="false"/>
+      <parameter id="Aliver" value="0" constant="false"/>
+      <parameter id="Aliver_met" value="0" constant="false"/>
+      <parameter id="Alung" value="0" constant="false"/>
+      <parameter id="Akidney" value="0" constant="false"/>
+      <parameter id="Afat" value="0" constant="false"/>
+      <parameter id="Agonad" value="0" constant="false"/>
+      <parameter id="Amam" value="0" constant="false"/>
+      <parameter id="Askin" value="0" constant="false"/>
+      <parameter id="Arestbody" value="0" constant="false"/>
+      <parameter id="Aplasma" value="0" constant="false"/>
+      <parameter id="Aurine" value="0" constant="false"/>
+      <parameter id="BW" value="0.15" constant="true"/>
+      <parameter id="QCC" value="18.7" constant="true"/>
+      <parameter id="HCT" value="0.46" constant="true"/>
+      <parameter id="FQliver" value="0.174" constant="true"/>
+      <parameter id="FQlung" value="0.021" constant="true"/>
+      <parameter id="FQkidney" value="0.141" constant="true"/>
+      <parameter id="FQfat" value="0.07" constant="true"/>
+      <parameter id="FQgonad" value="0.0005" constant="true"/>
+      <parameter id="FQmam" value="0.01" constant="true"/>
+      <parameter id="FQskin" value="0.1357" constant="true"/>
+      <parameter id="Fliver" value="0.026" constant="true"/>
+      <parameter id="Flung" value="0.0104" constant="true"/>
+      <parameter id="Fkidney" value="0.0073" constant="true"/>
+      <parameter id="Ffat" value="0.187" constant="true"/>
+      <parameter id="Fgonad" value="0.0027" constant="true"/>
+      <parameter id="Fmam" value="0.002" constant="true"/>
+      <parameter id="Fskin" value="0.16" constant="true"/>
+      <parameter id="Fplasma" value="0.074" constant="true"/>
+      <parameter id="k_liver_plasma" value="3.27" constant="true"/>
+      <parameter id="k_lung_plasma" value="1.65" constant="true"/>
+      <parameter id="k_kidney_plasma" value="15.63" constant="true"/>
+      <parameter id="k_fat_plasma" value="34.78" constant="true"/>
+      <parameter id="k_gonad_plasma" value="23.7" constant="true"/>
+      <parameter id="k_mam_plasma" value="1" constant="true"/>
+      <parameter id="k_skin_plasma" value="0.1" constant="true"/>
+      <parameter id="k_restbody_plasma" value="0.07" constant="true"/>
+      <parameter id="kgutC" value="0.64" constant="true"/>
+      <parameter id="kurineC" value="0.0715" constant="true"/>
+      <parameter id="frac" value="0.59" constant="true"/>
+      <parameter id="fu" value="0.15" constant="true"/>
+      <parameter id="Cl_hep" value="0.38" constant="true"/>
+      <parameter id="QCblood" value="2.805" constant="true"/>
+      <parameter id="QCplasma" value="1.5147" constant="true"/>
+      <parameter id="Qliver" value="0.2635578" constant="true"/>
+      <parameter id="Qlung" value="0.0318087" constant="true"/>
+      <parameter id="Qkidney" value="0.2135727" constant="true"/>
+      <parameter id="Qfat" value="0.106029" constant="true"/>
+      <parameter id="Qgonad" value="0.00075735" constant="true"/>
+      <parameter id="Qmam" value="0.015147" constant="true"/>
+      <parameter id="Qskin" value="0.20554479" constant="true"/>
+      <parameter id="Qrestbody" value="0.67828266" constant="true"/>
+      <parameter id="vliver" value="0.0039" constant="true"/>
+      <parameter id="vlung" value="0.00156" constant="true"/>
+      <parameter id="vkidney" value="0.001095" constant="true"/>
+      <parameter id="vfat" value="0.02805" constant="true"/>
+      <parameter id="vgonad" value="0.000405" constant="true"/>
+      <parameter id="vmam" value="0.0003" constant="true"/>
+      <parameter id="vskin" value="0.024" constant="true"/>
+      <parameter id="vplasma" value="0.0111" constant="true"/>
+      <parameter id="vrestbody" value="0.05559" constant="true"/>
+      <parameter id="D_o" value="1" constant="true"/>
+      <parameter id="dose_O" value="1" constant="true"/>
+      <parameter id="EoA_O" value="1" constant="true"/>
+      <parameter id="n_O" value="1" constant="true"/>
+      <parameter id="uptake_O" value="1" constant="true"/>
+      <parameter id="period_O" value="0.05" constant="true"/>
+      <parameter id="koa" value="20" constant="true"/>
+      <parameter id="t0" value="0" constant="true"/>
+      <parameter id="t1" value="0.05" constant="true"/>
+      <parameter id="cliver" value="0" constant="true"/>
+      <parameter id="clung" value="0" constant="true"/>
+      <parameter id="ckidney" value="0" constant="true"/>
+      <parameter id="cfat" value="0" constant="true"/>
+      <parameter id="cgonad" value="0" constant="true"/>
+      <parameter id="cmam" value="0" constant="true"/>
+      <parameter id="cskin" value="0" constant="true"/>
+      <parameter id="crestbody" value="0" constant="true"/>
+      <parameter id="cplasma" value="0" constant="true"/>
+      <parameter id="kgut" value="0.398293105464626" constant="true"/>
+      <parameter id="kurine" value="0.0444968078761262" constant="true"/>
+      <parameter id="Cl" value="0.236486531369622" constant="true"/>
+      <parameter id="ANAUS_O" value="1" constant="true"/>
+      <parameter id="Input" value="20" constant="true"/>
+    </listOfParameters>
+    <listOfInitialAssignments/>
+    <listOfRules>
+      <rateRule variable="Agut">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <ci> kgut </ci>
+              </apply>
+              <ci> Agut </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Input </ci>
+              <ci> frac </ci>
+              <ci> BW </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Aliver">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> kgut </ci>
+                <ci> Agut </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> Qliver </ci>
+                <apply>
+                  <minus/>
+                  <ci> cplasma </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cliver </ci>
+                    <ci> k_liver_plasma </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> Cl </ci>
+              <ci> cliver </ci>
+              <ci> fu </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Aliver_met">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Cl </ci>
+            <ci> cliver </ci>
+            <ci> fu </ci>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Alung">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qlung </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> clung </ci>
+                <ci> k_lung_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Akidney">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qkidney </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> ckidney </ci>
+                <ci> k_kidney_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Afat">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qfat </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> cfat </ci>
+                <ci> k_fat_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Agonad">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qgonad </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> cgonad </ci>
+                <ci> k_gonad_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Amam">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qmam </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> cmam </ci>
+                <ci> k_mam_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Askin">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qskin </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> cskin </ci>
+                <ci> k_skin_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Arestbody">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Qrestbody </ci>
+            <apply>
+              <minus/>
+              <ci> cplasma </ci>
+              <apply>
+                <divide/>
+                <ci> crestbody </ci>
+                <ci> k_restbody_plasma </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Aplasma">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <apply>
+              <minus/>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci> Qliver </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cliver </ci>
+                    <ci> k_liver_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qlung </ci>
+                  <apply>
+                    <divide/>
+                    <ci> clung </ci>
+                    <ci> k_lung_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qkidney </ci>
+                  <apply>
+                    <divide/>
+                    <ci> ckidney </ci>
+                    <ci> k_kidney_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qfat </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cfat </ci>
+                    <ci> k_fat_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qgonad </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cgonad </ci>
+                    <ci> k_gonad_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qmam </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cmam </ci>
+                    <ci> k_mam_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qskin </ci>
+                  <apply>
+                    <divide/>
+                    <ci> cskin </ci>
+                    <ci> k_skin_plasma </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> Qrestbody </ci>
+                  <apply>
+                    <divide/>
+                    <ci> crestbody </ci>
+                    <ci> k_restbody_plasma </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <apply>
+                <times/>
+                <ci> QCplasma </ci>
+                <ci> cplasma </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> kurine </ci>
+              <ci> Aplasma </ci>
+              <ci> fu </ci>
+            </apply>
+          </apply>
+        </math>
+      </rateRule>
+      <rateRule variable="Aurine">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> kurine </ci>
+            <ci> Aplasma </ci>
+            <ci> fu </ci>
+          </apply>
+        </math>
+      </rateRule>
+    </listOfRules>
+  </model>
+</sbml>
